@@ -9,7 +9,6 @@ export const SITE = {
   address: 'No. 194, 3rd Main, 13th Cross, RMV 2nd Stage, HIG Dollars Colony, Bangalore-94',
   phones: [
     { display: '+91 88611 97979', href: 'tel:+918861197979' },
-    { display: '+91 96204 11122', href: 'tel:+919620411122' },
   ],
   whatsapp: {
     display: '+91 88611 97979',
