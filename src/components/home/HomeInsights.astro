@@ -6,6 +6,24 @@ const latestPosts = (await getCollection('insights', ({ data }) => !data.draft))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 3);
 
+const HOMEPAGE_ARTICLE_COPY: Record<string, { title: string; description: string }> = {
+  'property-registration-will-not-give-you-ownership-in-2025': {
+    title: 'Property Registration Alone Does Not Establish Ownership',
+    description:
+      'Understand why property registration and mutation records both matter when establishing and verifying ownership of land in India.',
+  },
+  'how-to-safely-verify-farmland-before-buying-2025': {
+    title: 'A Step-by-Step Guide to Verifying Land Before Buying',
+    description:
+      'A practical guide to checking seller details, land records, title documents, zoning and site information before making a land purchase.',
+  },
+  'how-2025-farmland-mutation-rules-are-changing': {
+    title: 'Understanding Land Mutation and Its Role in Property Ownership',
+    description:
+      'Explore the role of mutation records and digital land documentation in property ownership, including important considerations for buyers and NRIs.',
+  },
+};
+
 const formatDate = (date: Date) =>
   date.toLocaleDateString('en-IN', {
     day: 'numeric',
@@ -20,7 +38,7 @@ const formatDate = (date: Date) =>
       <div class="home-insights__title-wrap">
         <p class="eyebrow">Insights</p>
         <h2 id="home-insights-heading" class="home-insights__heading">
-          Notes on land and ownership
+          Perspectives on Land &amp; Development
         </h2>
       </div>
       <a href="/insights" class="btn btn--outline">View all insights</a>
@@ -39,6 +57,9 @@ const formatDate = (date: Date) =>
           {latestPosts.map((post) => {
             const cover = post.data.coverImage ?? `/media/insights/${post.id}.jpg`;
             const coverAlt = post.data.coverAlt ?? `Cover image for ${post.data.title}`;
+            const copy = HOMEPAGE_ARTICLE_COPY[post.id];
+            const displayTitle = copy?.title ?? post.data.title;
+            const displayDescription = copy?.description ?? post.data.description;
             return (
               <article class="insight-item" data-reveal>
                 <a href={`/insights/${post.id}`} class="insight-item__link">
@@ -52,8 +73,8 @@ const formatDate = (date: Date) =>
                     </time>
                   </div>
                   <MediaSlot src={cover} alt={coverAlt} ratio="16/10" zoomOnHover={true} />
-                  <h3 class="insight-item__title">{post.data.title}</h3>
-                  <p class="insight-item__desc">{post.data.description}</p>
+                  <h3 class="insight-item__title">{displayTitle}</h3>
+                  <p class="insight-item__desc">{displayDescription}</p>
                   <span class="insight-item__cta">
                     Read more <span aria-hidden="true">→</span>
                   </span>

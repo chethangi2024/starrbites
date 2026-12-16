@@ -35,15 +35,18 @@ const formatDate = (date: Date) =>
     year: 'numeric',
   });
 const seoTitle =
-  post.data.title.length <= 46
+  post.data.seoTitle ??
+  (post.data.title.length <= 46
     ? `${post.data.title} · StarrBites`
-    : post.data.title.slice(0, 59);
+    : post.data.title.slice(0, 59));
+const seoDescription = post.data.seoDescription ?? post.data.description.slice(0, 154);
 ---
 
 <BaseLayout
   title={seoTitle}
   noTitleSuffix={true}
-  description={post.data.description.slice(0, 154)}
+  description={seoDescription}
+  keywords={post.data.seoKeywords}
   ogImage={cover}
   ogType="article"
   articleSchema={{

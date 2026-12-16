@@ -1,6 +1,11 @@
 ---
 import { LEGAL_LINKS, NAV_LINKS, SITE } from '../data/site';
 
+interface Props {
+  description?: string;
+}
+
+const { description = SITE.tagline } = Astro.props;
 const currentYear = new Date().getFullYear();
 ---
 
@@ -19,7 +24,7 @@ const currentYear = new Date().getFullYear();
             decoding="async"
           />
         </a>
-        <p class="site-footer__blurb">{SITE.tagline}</p>
+        <p class="site-footer__blurb">{description}</p>
         <div class="site-footer__social" aria-label="Social media">
           {
             SITE.social.map((item) => (

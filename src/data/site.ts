@@ -5,7 +5,7 @@ export interface NavItem {
 
 export const SITE = {
   name: 'StarrBites',
-  tagline: 'Bengaluru-based land developer creating curated plotted destinations for homeowners and investors.',
+  tagline: 'A Bengaluru-based real estate development company creating thoughtfully planned destinations and meaningful opportunities for the future.',
   address: 'No. 194, 3rd Main, 13th Cross, RMV 2nd Stage, HIG Dollars Colony, Bangalore-94',
   phones: [
     { display: '+91 88611 97979', href: 'tel:+918861197979' },

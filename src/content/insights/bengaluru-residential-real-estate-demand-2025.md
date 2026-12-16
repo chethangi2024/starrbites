@@ -1,5 +1,8 @@
 ---
 title: "IT sector growth driving Bengaluru residential demand"
+seoTitle: "Bengaluru Residential Real Estate Demand 2025 | Starrbites"
+seoDescription: "Explore how Bengaluru residential real estate demand is shaped by the city's IT sector, housing preferences, and infrastructure growth in 2025."
+seoKeywords: "Bengaluru Residential Real Estate, IT Sector, Housing Demand, Bengaluru, Real Estate Growth"
 description: "How Bengaluru’s flourishing IT sector continues to drive residential real estate demand, housing preferences, and investment opportunities in 2025."
 pubDate: 2025-09-08
 category: "News"

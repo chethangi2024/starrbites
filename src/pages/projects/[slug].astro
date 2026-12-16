@@ -17,8 +17,11 @@ const p = project.data;
 ---
 
 <BaseLayout
-  title={p.title}
-  description={p.summary}
+  title={p.seoTitle ?? p.title}
+  noTitleSuffix={Boolean(p.seoTitle)}
+  description={p.seoDescription ?? p.summary}
+  keywords={p.seoKeywords}
+  footerDescription={p.footerDescription}
   transparentHero={true}
   ogImage={p.heroImage}
 >
@@ -41,37 +44,17 @@ const p = project.data;
       </div>
 
       <div class="project-bar__actions">
-        <a href="/contact" class="btn btn--primary">Book a site visit</a>
-        {
-          p.brochureUrl && (
-            <a href={p.brochureUrl} class="btn btn--outline">
-              Download brochure
-            </a>
-          )
-        }
-        {
-          p.externalUrl && (
-            <a
-              href={p.externalUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn--outline"
-            >
-              Visit tiigertrail.com
-              <span aria-hidden="true">↗</span>
-              <span class="sr-only"> (opens in a new tab)</span>
-            </a>
-          )
-        }
+        <a href="#overview" class="btn btn--outline">Explore the Project</a>
+        <a href="/contact" class="btn btn--primary">Book a Site Visit</a>
       </div>
     </div>
   </section>
 
   <!-- Overview -->
-  <section class="section surface-light" aria-labelledby="overview-heading">
+  <section id="overview" class="section surface-light" aria-labelledby="overview-heading">
     <div class="container">
       <div class="section-head" data-reveal>
-        <p class="eyebrow">Overview</p>
+        <p class="eyebrow">OVERVIEW</p>
         <h2 id="overview-heading" class="section-head__title">About {p.title}</h2>
       </div>
 
@@ -96,8 +79,8 @@ const p = project.data;
   <section class="section project-section" aria-labelledby="location-heading">
     <div class="container location__grid">
       <div class="location__intro" data-reveal>
-        <p class="eyebrow">Location</p>
-        <h2 id="location-heading" class="section-head__title">A Strategic Location</h2>
+        <p class="eyebrow">LOCATION</p>
+        <h2 id="location-heading" class="section-head__title">A Strategic Location Near Lepakshi</h2>
         <p class="location__badge">{p.location}</p>
         {p.locationIntro.map((para) => <p class="location__text">{para}</p>)}
         {
@@ -109,7 +92,7 @@ const p = project.data;
                 rel="noopener noreferrer"
                 class="btn btn--outline"
               >
-                Open location on Google Maps
+                View Location on Google Maps
                 <span aria-hidden="true">↗</span>
                 <span class="sr-only"> (opens in a new tab)</span>
               </a>
@@ -119,7 +102,7 @@ const p = project.data;
       </div>
 
       <div class="connectivity-card" data-reveal>
-        <h3 class="connectivity-card__title">Connectivity &amp; Growth Hub Access</h3>
+        <h3 class="connectivity-card__title">Connectivity &amp; Regional Destinations</h3>
         <ul class="connectivity-list">
           {
             p.connectivity.map((hub) => (
@@ -138,8 +121,9 @@ const p = project.data;
   <section class="section project-section" aria-labelledby="amenities-heading">
     <div class="container">
       <div class="section-head" data-reveal>
-        <p class="eyebrow">Lifestyle &amp; Amenities</p>
+        <p class="eyebrow">LIFESTYLE &amp; AMENITIES</p>
         <h2 id="amenities-heading" class="section-head__title">Pre-Planned Lifestyle Experiences</h2>
+        {p.lifestyleIntro && <p class="section-head__lead">{p.lifestyleIntro}</p>}
       </div>
 
       <div class="pillars-grid">
@@ -154,7 +138,7 @@ const p = project.data;
       </div>
 
       <div class="club-amenities" data-reveal>
-        <h3 class="club-amenities__heading">Club &amp; Recreation Amenities</h3>
+        <h3 class="club-amenities__heading">Club &amp; Recreation Amenities (Proposed / Envisioned Facilities)</h3>
         <div class="club-amenities__grid">
           {
             p.clubAmenities.map((item) => (
@@ -173,7 +157,7 @@ const p = project.data;
   <section class="section surface-light project-section" aria-labelledby="master-plan-heading">
     <div class="container">
       <div class="section-head" data-reveal>
-        <p class="eyebrow">Architectural Blueprint</p>
+        <p class="eyebrow">ARCHITECTURAL BLUEPRINT</p>
         <h2 id="master-plan-heading" class="section-head__title">{p.title} Master Plan</h2>
         {p.masterPlanIntro && <p class="section-head__lead">{p.masterPlanIntro}</p>}
       </div>
@@ -213,7 +197,7 @@ const p = project.data;
               {p.brochureNote ?? 'Brochure PDF link to be added.'}
             </p>
             <div class="brochure-box__actions">
-              <a href="/contact" class="btn btn--primary">Request brochure &amp; site visit</a>
+              <a href="/contact" class="btn btn--primary">Request Brochure &amp; Site Visit</a>
             </div>
           </div>
         </div>
@@ -225,8 +209,9 @@ const p = project.data;
   <section class="section project-section" aria-labelledby="gallery-heading">
     <div class="container">
       <div class="section-head" data-reveal>
-        <p class="eyebrow">Gallery</p>
+        <p class="eyebrow">GALLERY</p>
         <h2 id="gallery-heading" class="section-head__title">{p.title} Gallery</h2>
+        {p.galleryIntro && <p class="section-head__lead">{p.galleryIntro}</p>}
       </div>
 
       <div class="gallery-grid">
@@ -251,8 +236,8 @@ const p = project.data;
 
   <ClosingCta
     heading={`Interested in ${p.title}?`}
-    text="Book a guided site visit or speak with our Bengaluru team for master plan details and availability."
-    ctaLabel="Book a site visit"
+    text="Explore the possibilities of countryside land ownership near Lepakshi. Connect with our Bengaluru team to learn more about the project, request the brochure or arrange a guided site visit."
+    ctaLabel="Book a Site Visit"
     ctaHref="/contact"
   />
 </BaseLayout>

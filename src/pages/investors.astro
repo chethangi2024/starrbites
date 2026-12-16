@@ -5,31 +5,122 @@ import MediaSlot from '../components/MediaSlot.astro';
 ---
 
 <BaseLayout
-  title="Investors"
-  description="Invest with StarrBites. Explore Tiiger Trail – Phase I and connect with our Bengaluru team for land investment and partnership enquiries."
+  title="Real Estate Investment Opportunities | Starrbites"
+  noTitleSuffix={true}
+  description="Explore real estate investment opportunities with Starrbites through land ownership, plotted developments and strategic real estate partnerships."
+  keywords="Real Estate Investment Opportunities, Land Development Opportunities, Real Estate Development Partnerships, Land Investment Opportunities, Plotted Development Projects, Real Estate Investment in India, Strategic Land Partnerships"
   transparentHero={true}
 >
   <PageHero
-    eyebrow="Investors"
-    title="Invest with StarrBites"
-    lead="Long-term land opportunities and strategic partnerships with a Bengaluru-based developer."
+    eyebrow="INVEST WITH STARRBITES"
+    title="Explore Real Estate Development Opportunities"
+    lead="We believe meaningful development begins with the right land, a clear vision and thoughtful planning. At Starrbites, we explore real estate opportunities that bring together location, development potential and long-term value."
     mediaSrc="/media/nri-hero.jpg"
     mediaAlt="Misty sunrise over open fields in soft morning light."
   />
 
-  <!-- Investment Opportunities & Project Status -->
-  <section class="section" aria-labelledby="opportunities-heading">
+  <!-- Hero Action Bar -->
+  <section class="investors-bar" aria-label="Investor actions">
+    <div class="container investors-bar__inner">
+      <p class="investors-bar__text">
+        Whether you are an investor exploring land ownership, a landowner considering a development partnership or a strategic partner looking to collaborate, we welcome a conversation.
+      </p>
+      <div class="investors-bar__actions">
+        <a href="#opportunities" class="btn btn--primary">Explore Opportunities</a>
+        <a href="#investor-enquiry" class="btn btn--outline">Partner With Us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Investment Approach -->
+  <section class="section surface-light" aria-labelledby="approach-heading">
     <div class="container opportunities__stack">
       <div class="section-head" data-reveal>
-        <p class="eyebrow">Opportunities</p>
-        <h2 id="opportunities-heading" class="section-head__title">
-          Current investment opportunity
+        <p class="eyebrow">OUR APPROACH</p>
+        <h2 id="approach-heading" class="section-head__title">
+          A Thoughtful Approach to Land &amp; Development
         </h2>
         <p class="section-head__lead">
-          We focus on thoughtfully planned land destinations designed for long-term ownership. Speak with our team for current availability and documentation.
+          At Starrbites, we see land development as more than identifying a location. It involves understanding the land, evaluating its potential, considering its surroundings and developing a clear vision for what it can become.
+        </p>
+        <p class="section-head__lead">
+          Our approach brings together three important considerations:
         </p>
       </div>
 
+      <div class="investors-grid investors-grid--3">
+        <article class="investor-card" data-reveal>
+          <h3 class="investor-card__title">01. Location &amp; Potential</h3>
+          <p class="investor-card__text">
+            We explore land opportunities by considering their location, surrounding infrastructure, accessibility and suitability for planned development.
+          </p>
+        </article>
+
+        <article class="investor-card" data-reveal>
+          <h3 class="investor-card__title">02. Planning &amp; Development</h3>
+          <p class="investor-card__text">
+            We believe every development should begin with a considered plan. From land evaluation to layout planning, our focus is on creating organised destinations with a clear development vision.
+          </p>
+        </article>
+
+        <article class="investor-card" data-reveal>
+          <h3 class="investor-card__title">03. Long-Term Perspective</h3>
+          <p class="investor-card__text">
+            We approach development with an understanding that land ownership and real estate decisions are significant commitments. Our focus is on thoughtful development, transparent communication and a long-term outlook.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Investment Opportunities -->
+  <section id="opportunities" class="section" aria-labelledby="opportunities-list-heading">
+    <div class="container opportunities__stack">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">OPPORTUNITIES</p>
+        <h2 id="opportunities-list-heading" class="section-head__title">
+          Different Ways to Explore Opportunities with Starrbites
+        </h2>
+        <p class="section-head__lead">
+          We welcome conversations with individuals and organisations interested in exploring real estate and land development opportunities.
+        </p>
+      </div>
+
+      <div class="investors-grid investors-grid--2">
+        <article class="investor-card" data-reveal>
+          <h3 class="investor-card__title">Land Ownership</h3>
+          <p class="investor-card__text">
+            Explore plotted development opportunities through our projects, with access to relevant project information, documentation and site visits.
+          </p>
+        </article>
+
+        <article class="investor-card" data-reveal>
+          <h3 class="investor-card__title">Landowner Partnerships</h3>
+          <p class="investor-card__text">
+            We are open to conversations with landowners who wish to explore the potential of their land through a structured development partnership.
+          </p>
+        </article>
+
+        <article class="investor-card" data-reveal>
+          <h3 class="investor-card__title">Strategic Development Partnerships</h3>
+          <p class="investor-card__text">
+            We welcome discussions with individuals and organisations interested in collaborating on suitable real estate development opportunities.
+          </p>
+        </article>
+
+        <article class="investor-card" data-reveal>
+          <h3 class="investor-card__title">Investor Enquiries</h3>
+          <p class="investor-card__text">
+            Connect with our team to understand current real estate investment opportunities, development plans and the information available for evaluating an opportunity.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Current Investment Opportunity -->
+  <section class="section surface-light" aria-labelledby="flagship-heading">
+    <div class="container opportunities__stack">
       <article class="opportunity-card" data-reveal>
         <div class="opportunity-card__media">
           <a href="/projects/tiiger-trail" aria-label="Explore Tiiger Trail – Phase I">
@@ -43,32 +134,85 @@ import MediaSlot from '../components/MediaSlot.astro';
         </div>
 
         <div class="opportunity-card__body">
-          <div class="opportunity-card__badges">
-            <span class="eyebrow">Flagship destination</span>
-            <span class="status-badge">Phase I — pre-launch</span>
-          </div>
+          <span class="eyebrow">FLAGSHIP DEVELOPMENT</span>
 
-          <h3 class="opportunity-card__title">Tiiger Trail – Phase I</h3>
+          <h2 id="flagship-heading" class="opportunity-card__title">Tiiger Trail – Phase I</h2>
           <p class="opportunity-card__location">
-            Sri Sathya Sai District, Karnataka–Andhra Pradesh border
+            Sri Sathya Sai District, near Lepakshi
           </p>
           <p class="opportunity-card__desc">
-            A curated plotted development with greenery, open space, and highway connectivity to Bengaluru and surrounding regions, planned for families and long-term land investors.
+            Tiiger Trail represents an important step in the Starrbites development journey. Envisioned as a countryside plotted development, the project brings together planned land parcels, open surroundings and a nature-inspired approach to land ownership.
           </p>
-          <p class="opportunity-card__status-note">
-            Project status placeholder (“Phase I — pre-launch”) — confirm current phase availability with our team.
+          <p class="opportunity-card__desc">
+            For those exploring plotted land opportunities near Lepakshi, Tiiger Trail offers an opportunity to learn more about the project's location, master plan and development vision.
           </p>
+
+          <ul class="investor-form-intro__list">
+            <li>Countryside plotted development</li>
+            <li>Planned layout and internal spaces</li>
+            <li>Nature-inspired surroundings</li>
+            <li>Project information and master plan walkthroughs</li>
+            <li>Opportunity to arrange a guided site visit</li>
+          </ul>
 
           <div class="opportunity-card__actions">
             <a href="/projects/tiiger-trail" class="btn btn--primary">
               Explore Tiiger Trail
             </a>
             <a href="#investor-enquiry" class="btn btn--outline">
-              Investor enquiry
+              Enquire About the Project
             </a>
           </div>
         </div>
       </article>
+    </div>
+  </section>
+
+  <!-- Why Connect With Starrbites -->
+  <section class="section" aria-labelledby="work-with-us-heading">
+    <div class="container opportunities__stack">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">WORK WITH US</p>
+        <h2 id="work-with-us-heading" class="section-head__title">
+          Built on Planning, Perspective &amp; Partnership
+        </h2>
+        <p class="section-head__lead">
+          We believe that meaningful real estate development is shaped by informed decisions and strong working relationships.
+        </p>
+        <p class="section-head__lead">
+          When you connect with Starrbites, our team can help you explore:
+        </p>
+      </div>
+
+      <div class="investors-grid investors-grid--2">
+        <article class="investor-card" data-reveal>
+          <h3 class="investor-card__title">Project Understanding</h3>
+          <p class="investor-card__text">
+            Learn about our development approach, current projects and the opportunities being explored.
+          </p>
+        </article>
+
+        <article class="investor-card" data-reveal>
+          <h3 class="investor-card__title">Project Documentation</h3>
+          <p class="investor-card__text">
+            Request relevant project information and documentation to support your evaluation.
+          </p>
+        </article>
+
+        <article class="investor-card" data-reveal>
+          <h3 class="investor-card__title">Direct Discussions</h3>
+          <p class="investor-card__text">
+            Connect with our team to discuss land ownership, investment enquiries or potential development partnerships.
+          </p>
+        </article>
+
+        <article class="investor-card" data-reveal>
+          <h3 class="investor-card__title">Site Visits</h3>
+          <p class="investor-card__text">
+            Arrange a guided visit to Tiiger Trail – Phase I to understand the location and development in person.
+          </p>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -80,22 +224,17 @@ import MediaSlot from '../components/MediaSlot.astro';
   >
     <div class="container investor-form-grid">
       <div class="investor-form-intro" data-reveal>
-        <p class="eyebrow">Partnerships &amp; Enquiries</p>
+        <p class="eyebrow">PARTNERSHIPS &amp; ENQUIRIES</p>
         <h2 id="investor-form-heading" class="section-head__title">
-          Connect with our team
+          Let's Explore an Opportunity Together
         </h2>
         <p class="investor-form-intro__text">
-          Whether you are evaluating a plot purchase, a long-term land investment, or a development partnership, share your details below and our Bengaluru team will respond directly.
+          Every land and development opportunity is different. Tell us what you are looking to explore, and our Bengaluru team will connect with you to understand your requirements and discuss the next steps.
         </p>
-        <ul class="investor-form-intro__list">
-          <li>Direct conversation with our leadership and advisory team</li>
-          <li>Project documentation and master plan walkthroughs</li>
-          <li>Scheduled site visits to Tiiger Trail – Phase I</li>
-        </ul>
       </div>
 
       <div class="investor-form-card" data-reveal>
-        <h3 class="investor-form-card__title">Investor &amp; partnership enquiry</h3>
+        <h3 class="investor-form-card__title">Investor &amp; Partnership Enquiry</h3>
         <form
           class="investor-form"
           action="https://formspree.io/f/FORMSPREE_FORM_ID"
@@ -119,7 +258,7 @@ import MediaSlot from '../components/MediaSlot.astro';
 
           <div class="form-field">
             <label for="inv-name" class="form-field__label">
-              Full name <span aria-hidden="true">*</span>
+              Full Name <span aria-hidden="true">*</span>
             </label>
             <input
               type="text"
@@ -135,7 +274,7 @@ import MediaSlot from '../components/MediaSlot.astro';
 
           <div class="form-field">
             <label for="inv-phone" class="form-field__label">
-              Phone number (+91 or international) <span aria-hidden="true">*</span>
+              Phone Number <span aria-hidden="true">*</span>
             </label>
             <input
               type="tel"
@@ -153,7 +292,7 @@ import MediaSlot from '../components/MediaSlot.astro';
 
           <div class="form-field">
             <label for="inv-email" class="form-field__label">
-              Email address <span aria-hidden="true">*</span>
+              Email Address <span aria-hidden="true">*</span>
             </label>
             <input
               type="email"
@@ -169,7 +308,7 @@ import MediaSlot from '../components/MediaSlot.astro';
 
           <div class="form-field">
             <label for="inv-type" class="form-field__label">
-              Enquiry type <span aria-hidden="true">*</span>
+              Enquiry Type <span aria-hidden="true">*</span>
             </label>
             <select
               id="inv-type"
@@ -179,9 +318,11 @@ import MediaSlot from '../components/MediaSlot.astro';
               aria-describedby="inv-type-error"
             >
               <option value="">Select an option</option>
-              <option value="Buy a plot">Buy a plot</option>
-              <option value="Investment">Investment</option>
-              <option value="Partnership">Partnership</option>
+              <option value="Plot Purchase">Plot Purchase</option>
+              <option value="Land Investment Enquiry">Land Investment Enquiry</option>
+              <option value="Landowner Partnership">Landowner Partnership</option>
+              <option value="Strategic Development Partnership">Strategic Development Partnership</option>
+              <option value="General Business Enquiry">General Business Enquiry</option>
             </select>
             <p id="inv-type-error" class="form-field__error" role="alert" hidden></p>
           </div>
@@ -203,7 +344,7 @@ import MediaSlot from '../components/MediaSlot.astro';
 
           <div class="investor-form__footer">
             <button type="submit" class="btn btn--primary" data-submit-btn>
-              Send enquiry
+              Send Enquiry
             </button>
           </div>
 
@@ -218,13 +359,97 @@ import MediaSlot from '../components/MediaSlot.astro';
       </div>
     </div>
   </section>
+
+  <!-- Closing Statement -->
+  <section class="section investors-closing" aria-label="Closing statement">
+    <div class="container">
+      <p class="investors-closing__text" data-reveal>
+        At Starrbites, we bring together land, planning and partnerships to explore meaningful real estate development opportunities. We look forward to connecting with people who share a thoughtful, long-term perspective on development.
+      </p>
+    </div>
+  </section>
 </BaseLayout>
 
 <style>
+  .investors-bar {
+    border-bottom: 1px solid var(--color-border-subtle);
+    padding-block: var(--space-4);
+    background-color: var(--color-surface-base);
+  }
+
+  .investors-bar__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .investors-bar__text {
+    max-width: 62ch;
+    font-size: var(--text-md);
+    color: var(--color-text-secondary);
+  }
+
+  .investors-bar__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
   .opportunities__stack {
     display: flex;
     flex-direction: column;
     gap: var(--space-5);
+  }
+
+  .investors-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  @media (min-width: 768px) {
+    .investors-grid--2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .investors-grid--3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .investor-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface-raised);
+    border: 1px solid var(--color-border-subtle);
+  }
+
+  .investor-card__title {
+    font-size: var(--text-xl);
+  }
+
+  .investor-card__text {
+    font-size: var(--text-md);
+    color: var(--color-text-secondary);
+  }
+
+  .investors-closing {
+    border-top: 1px solid var(--color-border-subtle);
+  }
+
+  .investors-closing__text {
+    max-width: 66ch;
+    margin-inline: auto;
+    text-align: center;
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    line-height: 1.45;
+    color: var(--color-text-primary);
   }
 
   .section-head {

@@ -1,5 +1,8 @@
 ---
 title: "How 2025 land mutation rules affect farmland investment"
+seoTitle: "2025 Farmland Mutation Rules in India | Starrbites Guides"
+seoDescription: "Understand how 2025 farmland mutation rules and digital land record reforms affect agricultural land buyers, investors, and NRIs in India."
+seoKeywords: "Farmland Mutation Rules, Mutation, Digital Land Records, Agricultural Land, NRIs"
 description: "How 2025 mutation rules and digital land record reforms are reshaping farmland investment in India, and what buyers and NRIs must check."
 pubDate: 2025-11-03
 category: "Guides"

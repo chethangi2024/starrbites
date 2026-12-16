@@ -5,6 +5,9 @@ const insights = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/insights' }),
   schema: z.object({
     title: z.string(),
+    seoTitle: z.string().optional(),
+    seoDescription: z.string().optional(),
+    seoKeywords: z.string().optional(),
     description: z.string(),
     pubDate: z.coerce.date(),
     category: z.enum(['News', 'Guides']),
@@ -19,6 +22,10 @@ const projects = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
   schema: z.object({
     title: z.string(),
+    seoTitle: z.string().optional(),
+    seoDescription: z.string().optional(),
+    seoKeywords: z.string().optional(),
+    footerDescription: z.string().optional(),
     tagline: z.string(),
     status: z.string(),
     location: z.string(),
@@ -43,6 +50,7 @@ const projects = defineCollection({
         detail: z.string(),
       })
     ),
+    lifestyleIntro: z.string().optional(),
     lifestyleAmenities: z.array(
       z.object({
         title: z.string(),
@@ -65,6 +73,7 @@ const projects = defineCollection({
       })
     ),
     plotSizesNote: z.string().optional(),
+    galleryIntro: z.string().optional(),
     gallery: z.array(
       z.object({
         src: z.string(),

@@ -8,14 +8,16 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 ---
 
 <BaseLayout
-  title="Projects"
-  description="Curated land developments by StarrBites, starting with Tiiger Trail – Phase I in Sri Sathya Sai District."
+  title="Countryside Plotted Developments | Starrbites Projects"
+  noTitleSuffix={true}
+  description="Explore countryside plotted developments by Starrbites, including Tiiger Trail – Phase I near Lepakshi, planned for open spaces and long-term ownership."
+  keywords="Countryside Plotted Developments, Tiiger Trail, Sri Sathya Sai District, Land Ownership, Lepakshi, Planned Destinations"
   transparentHero={true}
 >
   <PageHero
     eyebrow="Projects"
     title="Our destinations"
-    lead="Plotted developments planned for daily living and long-term ownership."
+    lead="Countryside plotted developments planned for open spaces, thoughtful living and long-term ownership."
     mediaSrc="/media/projects-hero.jpg"
     mediaAlt="Aerial view of green fields with long tree shadows at sunset."
   />
@@ -72,7 +74,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
           <p class="eyebrow">Upcoming</p>
           <h3 class="project-upcoming__title">More destinations coming soon</h3>
           <p class="project-upcoming__desc">
-            We are planning our next curated land destinations. Leave your details if you would like to hear when new phases open.
+            We are planning our next countryside plotted developments and thoughtful destinations. Leave your details if you would like to hear when new phases open.
           </p>
         </div>
         <div class="project-upcoming__action">

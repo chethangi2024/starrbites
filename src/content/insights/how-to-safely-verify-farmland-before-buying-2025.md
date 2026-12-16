@@ -1,5 +1,8 @@
 ---
 title: "Step-by-step guide to verifying farmland before buying"
+seoTitle: "How to Verify Farmland Before Buying in 2025 | Starrbites"
+seoDescription: "A practical 2025 guide to verify farmland before buying in India: seller checks, digital land records, title documents, zoning, and surveys."
+seoKeywords: "Verify Farmland Before Buying, Digital Land Records, Title Documents, Land Survey, Farmland Investment"
 description: "A practical 2025 checklist for verifying farmland in India: seller checks, digital land records, title documents, zoning, and physical surveys."
 pubDate: 2025-11-10
 category: "Guides"
