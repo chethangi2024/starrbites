@@ -2,34 +2,10 @@
 import { getCollection } from 'astro:content';
 import MediaSlot from '../MediaSlot.astro';
 
-const latestPosts = (await getCollection('insights', ({ data }) => !data.draft))
+const latestPosts = (await getCollection('insights', ({ data }) => !data.draft && data.category !== 'Listings'))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 3);
 
-const HOMEPAGE_ARTICLE_COPY: Record<string, { title: string; description: string }> = {
-  'property-registration-will-not-give-you-ownership-in-2025': {
-    title: 'Property Registration Alone Does Not Establish Ownership',
-    description:
-      'Understand why property registration and mutation records both matter when establishing and verifying ownership of land in India.',
-  },
-  'how-to-safely-verify-farmland-before-buying-2025': {
-    title: 'A Step-by-Step Guide to Verifying Land Before Buying',
-    description:
-      'A practical guide to checking seller details, land records, title documents, zoning and site information before making a land purchase.',
-  },
-  'how-2025-farmland-mutation-rules-are-changing': {
-    title: 'Understanding Land Mutation and Its Role in Property Ownership',
-    description:
-      'Explore the role of mutation records and digital land documentation in property ownership, including important considerations for buyers and NRIs.',
-  },
-};
-
-const formatDate = (date: Date) =>
-  date.toLocaleDateString('en-IN', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-  });
 ---
 
 <section class="section home-insights" aria-labelledby="home-insights-heading">
@@ -53,24 +29,17 @@ const formatDate = (date: Date) =>
           </p>
         </div>
       ) : (
-        <div class="home-insights__grid" data-reveal-group>
+        <div class:list={["home-insights__grid", { "is-pair": latestPosts.length === 2 }]} data-reveal-group>
           {latestPosts.map((post) => {
-            const cover = post.data.coverImage ?? `/media/insights/${post.id}.jpg`;
+            const cover = post.data.coverImage ?? '/brand/og-default.jpg';
             const coverAlt = post.data.coverAlt ?? `Cover image for ${post.data.title}`;
-            const copy = HOMEPAGE_ARTICLE_COPY[post.id];
-            const displayTitle = copy?.title ?? post.data.title;
-            const displayDescription = copy?.description ?? post.data.description;
+            const displayTitle = post.data.title;
+            const displayDescription = post.data.description;
             return (
               <article class="insight-item" data-reveal>
-                <a href={`/insights/${post.id}`} class="insight-item__link">
+                <a href={`/${post.id}/`} class="insight-item__link">
                   <div class="insight-item__meta">
                     <span class="eyebrow">{post.data.category}</span>
-                    <time
-                      datetime={post.data.pubDate.toISOString()}
-                      class="insight-item__date"
-                    >
-                      {formatDate(post.data.pubDate)}
-                    </time>
                   </div>
                   <MediaSlot src={cover} alt={coverAlt} ratio="16/10" zoomOnHover={true} />
                   <h3 class="insight-item__title">{displayTitle}</h3>
@@ -228,6 +197,12 @@ const formatDate = (date: Date) =>
   @media (prefers-reduced-motion: reduce) {
     .insight-item__link:hover .insight-item__cta {
       transform: none;
+    }
+  }
+
+  @media (min-width: 640px) {
+    .home-insights__grid.is-pair {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 </style>

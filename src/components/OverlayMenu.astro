@@ -1,4 +1,5 @@
 ---
+import SocialIcon from './SocialIcon.astro';
 import { NAV_LINKS, SITE } from '../data/site';
 
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
@@ -24,8 +25,8 @@ const overlayLinks = NAV_LINKS;
     <div class="overlay-menu__top">
       <a href="/" class="overlay-menu__brand" aria-label={`${SITE.name} — Home`}>
         <img
-          src="/brand/logo-400.png"
-          srcset="/brand/logo-400.png 1x, /brand/logo-800.png 2x"
+          src="/brand/logo-400.webp"
+          srcset="/brand/logo-400.webp 1x, /brand/logo-800.webp 2x"
           alt={SITE.name}
           width="132"
           height="50"
@@ -83,8 +84,8 @@ const overlayLinks = NAV_LINKS;
         <div class="overlay-menu__social">
           {
             SITE.social.map((item) => (
-              <a href={item.href} class="overlay-menu__social-link">
-                {item.label}
+              <a href={item.href} target="_blank" rel="noopener noreferrer" class="overlay-menu__social-link" aria-label={`StarrBites on ${item.label}`} title={item.label}>
+                <SocialIcon name={item.label} />
               </a>
             ))
           }
@@ -239,9 +240,19 @@ const overlayLinks = NAV_LINKS;
   }
 
   .overlay-menu__social-link {
-    font-size: var(--text-md);
-    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
     color: var(--color-accent-text);
+    transition: background-color 0.2s ease;
+  }
+
+  .overlay-menu__social-link:hover {
+    background-color: rgba(214, 159, 56, 0.16);
   }
 </style>
 

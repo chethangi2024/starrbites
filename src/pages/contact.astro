@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
+import ConsentField from '../components/ConsentField.astro';
 import { SITE } from '../data/site';
 
 const mapQuery = encodeURIComponent(SITE.address);
@@ -8,10 +9,10 @@ const mapEmbedUrl = `https://www.google.com/maps?q=${mapQuery}&output=embed`;
 ---
 
 <BaseLayout
-  title="Contact Real Estate Developers in Bangalore | Starrbites"
+  title="Contact Real Estate Developers in Bangalore | StarrBites"
   noTitleSuffix={true}
-  description="Contact real estate developers in Bangalore at Starrbites for plotted developments, Tiiger Trail – Phase I enquiries, site visits and partnerships."
-  keywords="Contact Real Estate Developers in Bangalore, Starrbites, Bengaluru, Tiiger Trail – Phase I, Site Visit, Dollars Colony"
+  description="Contact real estate developers in Bangalore at StarrBites for plotted developments, Tiiger Trail – Phase I enquiries, site visits and partnerships."
+  keywords="Contact Real Estate Developers in Bangalore, StarrBites, Bengaluru, Tiiger Trail – Phase I, Site Visit, Dollars Colony"
   transparentHero={true}
 >
   <PageHero
@@ -136,6 +137,8 @@ const mapEmbedUrl = `https://www.google.com/maps?q=${mapQuery}&output=embed`;
             ></textarea>
             <p id="contact-message-error" class="form-field__error" role="alert" hidden></p>
           </div>
+
+          <ConsentField id="contact-consent" />
 
           <div class="contact-form__footer">
             <button type="submit" class="btn btn--primary" data-submit-btn>
@@ -548,6 +551,14 @@ const mapEmbedUrl = `https://www.google.com/maps?q=${mapQuery}&output=embed`;
         firstInvalid ??= fields.message;
       } else {
         setFieldError(fields.message, '');
+      }
+
+      const consent = form.querySelector<HTMLInputElement>('[data-consent]');
+      const consentError = form.querySelector<HTMLElement>('[data-consent-error]');
+      if (consent && consentError) {
+        consentError.hidden = consent.checked;
+        if (!consent.checked) firstInvalid ??= consent;
+        consent.onchange = () => { consentError.hidden = consent.checked; };
       }
 
       if (firstInvalid) {

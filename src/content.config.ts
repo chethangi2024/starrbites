@@ -10,7 +10,7 @@ const insights = defineCollection({
     seoKeywords: z.string().optional(),
     description: z.string(),
     pubDate: z.coerce.date(),
-    category: z.enum(['News', 'Guides']),
+    category: z.enum(['News', 'Guides', 'Listings']),
     coverImage: z.string().optional(),
     coverAlt: z.string().optional(),
     oldUrl: z.string().optional(),
@@ -24,7 +24,6 @@ const projects = defineCollection({
     title: z.string(),
     seoTitle: z.string().optional(),
     seoDescription: z.string().optional(),
-    seoKeywords: z.string().optional(),
     footerDescription: z.string().optional(),
     tagline: z.string(),
     status: z.string(),
@@ -32,54 +31,11 @@ const projects = defineCollection({
     summary: z.string(),
     heroImage: z.string(),
     heroAlt: z.string(),
-    externalUrl: z.string().url().optional(),
-    brochureUrl: z.string().optional(),
-    brochureNote: z.string().optional(),
+    externalUrl: z.string().url(),
     mapUrl: z.string().url().optional(),
-    overviewParagraphs: z.array(z.string()),
-    pillars: z.array(
-      z.object({
-        title: z.string(),
-        description: z.string(),
-      })
-    ),
-    locationIntro: z.array(z.string()),
-    connectivity: z.array(
-      z.object({
-        name: z.string(),
-        detail: z.string(),
-      })
-    ),
-    lifestyleIntro: z.string().optional(),
-    lifestyleAmenities: z.array(
-      z.object({
-        title: z.string(),
-        description: z.string(),
-      })
-    ),
-    clubAmenities: z.array(
-      z.object({
-        category: z.string(),
-        name: z.string(),
-      })
-    ),
-    masterPlanImage: z.string().optional(),
-    masterPlanAlt: z.string().optional(),
-    masterPlanIntro: z.string().optional(),
-    masterPlanSpecs: z.array(
-      z.object({
-        title: z.string(),
-        description: z.string(),
-      })
-    ),
-    plotSizesNote: z.string().optional(),
-    galleryIntro: z.string().optional(),
-    gallery: z.array(
-      z.object({
-        src: z.string(),
-        alt: z.string(),
-      })
-    ),
+    intro: z.string(),
+    highlights: z.array(z.object({ title: z.string(), description: z.string() })),
+    gallery: z.array(z.object({ src: z.string(), alt: z.string() })),
     order: z.number().default(1),
   }),
 });

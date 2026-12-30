@@ -21,3 +21,6 @@ pnpm-debug.log*
 # OS / IDE
 .DS_Store
 Thumbs.db
+
+# files set aside by the cleanup
+_to_delete/

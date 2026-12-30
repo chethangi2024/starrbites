@@ -1,0 +1,24 @@
+# StarrBites
+
+> A Bengaluru-based real estate development company creating thoughtfully planned destinations and meaningful opportunities for the future.
+
+## Main pages
+- [Home](https://www.starrbites.com/): Overview of StarrBites
+- [About](https://www.starrbites.com/about/): Company, journey and team
+- [Projects](https://www.starrbites.com/projects/): Current developments
+- [Tiiger Trail – Phase I](https://www.starrbites.com/projects/tiiger-trail/): Short project brief; full details at https://tiigertrail.com
+- [Investors](https://www.starrbites.com/investors/): Land investment and partnership enquiries
+- [Insights](https://www.starrbites.com/insights/): Articles on property buying, land verification and market news
+- [Contact](https://www.starrbites.com/contact/): Enquiry form, phone, email and office address
+
+## Contact
+- Email: info@starrbites.com
+- Phone: +91 88611 97979
+- Office: No. 194, 3rd Main, 13th Cross, RMV 2nd Stage, HIG Dollars Colony, Bangalore-94
+
+## Notes
+- Articles are general information, not legal, tax or investment advice. Some are dated, so verify current rules and prices.
+- Legal pages: https://www.starrbites.com/privacy/ and https://www.starrbites.com/terms/
+
+## Optional
+- [Sitemap](https://www.starrbites.com/sitemap-index.xml): All pages

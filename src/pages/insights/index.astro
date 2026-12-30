@@ -6,23 +6,19 @@ import MediaSlot from '../../components/MediaSlot.astro';
 import ClosingCta from '../../components/home/ClosingCta.astro';
 
 const posts = (await getCollection('insights', ({ data }) => !data.draft)).sort(
-  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+  (a, b) =>
+    Number(a.data.category === 'Listings') - Number(b.data.category === 'Listings') ||
+    b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 );
 
-const categories = ['All', 'News', 'Guides'] as const;
+const categories = ['All', 'News', 'Guides', 'Listings'] as const;
 
-const formatDate = (date: Date) =>
-  date.toLocaleDateString('en-IN', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-  });
 ---
 
 <BaseLayout
-  title="Real Estate Insights & Land Ownership Guides | Starrbites"
+  title="Real Estate Insights & Land Ownership Guides | StarrBites"
   noTitleSuffix={true}
-  description="Read real estate insights, land verification checklists, and property ownership guides for buyers, investors, and NRIs from Starrbites in Bengaluru."
+  description="Read real estate insights, land verification checklists, and property ownership guides for buyers, investors, and NRIs from StarrBites in Bengaluru."
   keywords="Real Estate Insights, Farmland Investment, Land Mutation, Property Registration, Bengaluru, Land Verification"
   transparentHero={true}
 >
@@ -57,10 +53,10 @@ const formatDate = (date: Date) =>
         </p>
       </div>
 
-      <div class="insights-grid" data-insights-grid>
+      <div class:list={["insights-grid", { "is-pair": posts.length === 2 }]} data-insights-grid>
         {
           posts.map((post) => {
-            const cover = post.data.coverImage ?? `/media/insights/${post.id}.jpg`;
+            const cover = post.data.coverImage ?? '/brand/og-default.jpg';
             const coverAlt = post.data.coverAlt ?? `Cover image for ${post.data.title}`;
             return (
               <article
@@ -69,17 +65,11 @@ const formatDate = (date: Date) =>
                 data-category={post.data.category}
                 data-reveal
               >
-                <a href={`/insights/${post.id}`} class="insight-card__link">
+                <a href={`/${post.id}/`} class="insight-card__link">
                   <MediaSlot src={cover} alt={coverAlt} ratio="16/10" zoomOnHover={true} />
                   <div class="insight-card__body">
                     <div class="insight-card__meta">
                       <span class="eyebrow">{post.data.category}</span>
-                      <time
-                        datetime={post.data.pubDate.toISOString()}
-                        class="insight-card__date"
-                      >
-                        {formatDate(post.data.pubDate)}
-                      </time>
                     </div>
                     <h3 class="insight-card__title">{post.data.title}</h3>
                     <p class="insight-card__desc">{post.data.description}</p>
@@ -261,6 +251,12 @@ const formatDate = (date: Date) =>
   @media (prefers-reduced-motion: reduce) {
     .insight-card__link:hover {
       transform: none;
+    }
+  }
+
+  @media (min-width: 640px) {
+    .insights-grid.is-pair {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 </style>

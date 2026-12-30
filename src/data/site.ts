@@ -16,8 +16,8 @@ export const SITE = {
   },
   email: 'info@starrbites.com',
   social: [
-    { label: 'Instagram', href: '#' },
-    { label: 'LinkedIn', href: '#' },
+    { label: 'Instagram', href: 'https://www.instagram.com/starrbites.tiigertrail' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/company/starrbites.tiigertrail/' },
   ],
   flagshipUrl: 'https://tiigertrail.com',
 } as const;

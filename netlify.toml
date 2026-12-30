@@ -30,7 +30,7 @@
   [headers.values]
     Cache-Control = "public, max-age=2592000, stale-while-revalidate=86400"
 
-# Legacy URL redirects (301 Permanent)
+# Legacy URL redirects
 [[redirects]]
   from = "/nri"
   to = "/investors"
@@ -80,6 +80,18 @@
   force = true
 
 [[redirects]]
+  from = "/contact-us"
+  to = "/contact"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/contact-us/"
+  to = "/contact"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/blog"
   to = "/insights"
   status = 301
@@ -115,62 +127,3 @@
   status = 301
   force = true
 
-[[redirects]]
-  from = "/property-registration-will-not-give-you-ownership-in-2025"
-  to = "/insights/property-registration-will-not-give-you-ownership-in-2025"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/property-registration-will-not-give-you-ownership-in-2025/"
-  to = "/insights/property-registration-will-not-give-you-ownership-in-2025"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/why-is-the-safest-investment-farmland-in-2025"
-  to = "/insights/why-is-the-safest-investment-farmland-in-2025"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/why-is-the-safest-investment-farmland-in-2025/"
-  to = "/insights/why-is-the-safest-investment-farmland-in-2025"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/bengaluru-residential-real-estate-demand-2025"
-  to = "/insights/bengaluru-residential-real-estate-demand-2025"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/bengaluru-residential-real-estate-demand-2025/"
-  to = "/insights/bengaluru-residential-real-estate-demand-2025"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/how-to-safely-verify-farmland-before-buying-2025"
-  to = "/insights/how-to-safely-verify-farmland-before-buying-2025"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/how-to-safely-verify-farmland-before-buying-2025/"
-  to = "/insights/how-to-safely-verify-farmland-before-buying-2025"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/how-2025-farmland-mutation-rules-are-changing"
-  to = "/insights/how-2025-farmland-mutation-rules-are-changing"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/how-2025-farmland-mutation-rules-are-changing/"
-  to = "/insights/how-2025-farmland-mutation-rules-are-changing"
-  status = 301
-  force = true

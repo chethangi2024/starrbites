@@ -47,7 +47,7 @@ const fullTitle =
   noTitleSuffix || title.includes(SITE.name) ? title : `${title} · ${SITE.name}`;
 
 const cleanPath =
-  Astro.url.pathname === '/' ? '/' : Astro.url.pathname.replace(/\/+$/, '');
+  Astro.url.pathname === '/' ? '/' : Astro.url.pathname.replace(/\/*$/, '/');
 const canonicalUrl = new URL(cleanPath, siteBase).toString();
 const absoluteOgImage = new URL(ogImage, siteBase).toString();
 
@@ -170,6 +170,7 @@ const articleJsonLd = articleSchema
 
     <script>
       import '../scripts/motion';
+      import '../scripts/protect';
     </script>
   </body>
 </html>

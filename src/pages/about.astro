@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
+import JourneyTimeline, { type JourneyStep } from '../components/JourneyTimeline.astro';
 import ClosingCta from '../components/home/ClosingCta.astro';
 
 const todayBullets = [
@@ -10,62 +11,54 @@ const todayBullets = [
   'Considered planning and future-focused development',
 ];
 
-const journey = [
+const journey: JourneyStep[] = [
   {
     label: 'Early years',
     title: 'The Values That Shaped Me',
-    paragraphs: [
-      'My journey has been shaped by discipline, dedication and a constant desire to grow. These early values became the foundation for the decisions, experiences and ventures that followed.',
-    ],
+    icon: 'seed',
+    text: 'My journey has been shaped by discipline, dedication and a constant desire to grow. These early values became the foundation for the decisions, experiences and ventures that followed.',
   },
   {
     label: 'Banking',
     title: 'Learning the Foundations of Business',
-    paragraphs: [
-      'My professional journey began in the corporate banking world with Standard Chartered Bank. Being recognised with the Best Achiever Award strengthened my understanding of financial discipline, strategic thinking and customer relationships.',
-    ],
+    icon: 'bank',
+    text: 'My professional journey began in the corporate banking world with Standard Chartered Bank. Being recognised with the Best Achiever Award strengthened my understanding of financial discipline, strategic thinking and customer relationships.',
   },
   {
     label: '2003',
     title: 'Discovering Design and Creating Spaces',
-    paragraphs: [
-      'In 2003, I took my first entrepreneurial step into design with the launch of Designspire – Architects & Interiors. Recognised with the CERA Design Award, this venture helped me understand how thoughtful design brings together functionality, aesthetics and purpose.',
-    ],
+    icon: 'design',
+    text: 'In 2003, I took my first entrepreneurial step into design with the launch of Dinsignia – Architects & Interiors. Recognised with the CERA Design Award, this venture helped me understand how thoughtful design brings together functionality, aesthetics and purpose.',
   },
   {
     label: '2007–2015',
     title: 'Understanding Materials and Execution',
-    paragraphs: [
-      'My interest in design grew into a deeper understanding of materials and execution. I expanded into furniture manufacturing, gaining hands-on experience in craftsmanship, production, sales and building teams capable of delivering ideas from concept to completion.',
-    ],
+    icon: 'craft',
+    text: 'My interest in design grew into a deeper understanding of materials and execution. I expanded into furniture manufacturing, gaining hands-on experience in craftsmanship, production, sales and building teams capable of delivering ideas from concept to completion.',
   },
   {
     label: '2015–2022',
     title: 'Creating Opportunities for Future Designers',
-    paragraphs: [
-      'I wanted to contribute to the next generation of creative professionals. This led me to establish PCDLE (Interior & Architecture School of Design). Over seven years, the initiative became a platform to nurture talent, encourage creativity and support design education.',
-    ],
+    icon: 'school',
+    text: 'I wanted to contribute to the next generation of creative professionals. This led me to establish PCDLE (Interior & Architecture School of Design). Over seven years, the initiative became a platform to nurture talent, encourage creativity and support design education.',
   },
   {
     label: 'Expansion',
     title: 'Exploring Hospitality and Technology',
-    paragraphs: [
-      'My entrepreneurial journey continued into hospitality and technology through ventures including Vina Food and Hospitality Pvt. Ltd., and Aligned, Brick and Beams Technology Pvt. Ltd. These experiences broadened my understanding of customer experience, business operations and technology-led development.',
-    ],
+    icon: 'network',
+    text: 'My entrepreneurial journey continued into hospitality and technology through ventures including Vina Food and Hospitality Pvt. Ltd., and Aligned, Brick and Beams Technology Pvt. Ltd. These experiences broadened my understanding of customer experience, business operations and technology-led development.',
   },
   {
     label: 'Today',
     title: 'A Vision for Real Estate Development',
-    paragraphs: [
-      'Today, I bring together the lessons from my different ventures to build Starrbites as a real estate development company. My focus is on thoughtfully planned developments that consider location, purpose, lifestyle and long-term value.',
-    ],
+    icon: 'horizon',
+    text: 'Today, I bring together the lessons from my different ventures to build StarrBites as a real estate development company. My focus is on thoughtfully planned developments that consider location, purpose, lifestyle and long-term value.',
   },
   {
     label: 'Flagship',
     title: 'Bringing the Vision to Life – Tiiger Trail',
-    paragraphs: [
-      'Tiiger Trail represents an important step in my journey as a developer. Located in Sri Sathya Sai District near the Karnataka–Andhra Pradesh border, it reflects my belief in nature-led, purposeful development and creating places that offer more than land ownership.',
-    ],
+    icon: 'trail',
+    text: 'Tiiger Trail represents an important step in my journey as a developer. Located in Sri Sathya Sai District near the Karnataka–Andhra Pradesh border, it reflects my belief in nature-led, purposeful development and creating places that offer more than land ownership.',
   },
 ];
 
@@ -132,24 +125,24 @@ const faqs = [
   },
   {
     id: 'faq-what-makes-different',
-    question: 'What makes Starrbites different from other developers?',
+    question: 'What makes StarrBites different from other developers?',
     answer:
-      'Starrbites approaches real estate development with an emphasis on thoughtful planning, considered locations and transparency. We look at each opportunity with a long-term perspective, aiming to create meaningful destinations that bring together land, lifestyle and purposeful development.',
+      'StarrBites approaches real estate development with an emphasis on thoughtful planning, considered locations and transparency. We look at each opportunity with a long-term perspective, aiming to create meaningful destinations that bring together land, lifestyle and purposeful development.',
   },
 ];
 ---
 
 <BaseLayout
-  title="About Starrbites | Real Estate Developers in Bangalore"
+  title="About StarrBites | Real Estate Developers in Bangalore"
   noTitleSuffix={true}
-  description="Discover Starrbites, real estate developers in Bangalore creating thoughtfully planned developments, considered locations and lasting value."
+  description="Discover StarrBites, real estate developers in Bangalore creating thoughtfully planned developments, considered locations and lasting value."
   keywords="Real Estate Developers in Bangalore, Real Estate Development Company, Bengaluru, Sunil Yadav, Thoughtfully Planned Developments, Tiiger Trail"
   transparentHero={true}
 >
   <PageHero
     eyebrow="About StarrBites"
     title="Building land. Creating legacy."
-    lead="Learn how Starrbites, among the thoughtful real estate developers in Bangalore, brings together design, strategy and purposeful land development."
+    lead="Learn how StarrBites, among the thoughtful real estate developers in Bangalore, brings together design, strategy and purposeful land development."
     mediaSrc="/media/about-hero.jpg"
     mediaAlt="Morning light filtering through tall coconut palms."
   />
@@ -202,26 +195,11 @@ const faqs = [
         <h2 id="journey-heading" class="section-head__title">The Journey Behind the Vision</h2>
       </div>
 
-      <ol class="timeline">
-        {
-          journey.map((step) => (
-            <li class="timeline__row" data-reveal>
-              <span class="timeline__dot" aria-hidden="true"></span>
-              <p class="timeline__label">{step.label}</p>
-              <div class="timeline__content">
-                <h3 class="timeline__title">{step.title}</h3>
-                {step.paragraphs.map((text) => (
-                  <p class="timeline__text">{text}</p>
-                ))}
-              </div>
-            </li>
-          ))
-        }
-      </ol>
+      <JourneyTimeline steps={journey} />
     </div>
   </section>
 
-  <!-- 4. About Starrbites Today -->
+  <!-- 4. About StarrBites Today -->
   <section class="section surface-light intro" aria-labelledby="intro-heading">
     <div class="container">
       <div class="intro__top" data-reveal>
@@ -229,23 +207,23 @@ const faqs = [
           <p id="intro-heading" class="eyebrow">ABOUT STARRBITES</p>
           <hr class="divider-gold intro__rule" />
           <p class="intro__lead">
-            Starrbites is a Bengaluru-based real estate development company focused on creating thoughtfully planned developments that bring together purposeful design, considered locations and lasting value.
+            StarrBites is a Bengaluru-based real estate development company focused on creating thoughtfully planned developments that bring together purposeful design, considered locations and lasting value.
           </p>
         </div>
 
         <div class="intro__body-col">
           <p class="intro__body">
-            Rooted in design, strategy and development, Starrbites believes that every meaningful development begins with a clear vision. Each opportunity is approached with care, an understanding of its surroundings and a perspective shaped by the future.
+            Rooted in design, strategy and development, StarrBites believes that every meaningful development begins with a clear vision. Each opportunity is approached with care, an understanding of its surroundings and a perspective shaped by the future.
           </p>
           <p class="intro__body">
-            Today, Starrbites brings this perspective to a growing development portfolio, exploring opportunities that create meaningful destinations for homeowners, investors and future communities.
+            Today, StarrBites brings this perspective to a growing development portfolio, exploring opportunities that create meaningful destinations for homeowners, investors and future communities.
           </p>
         </div>
       </div>
 
       <div class="intro__today" data-reveal>
         <h2 class="sr-only">Company focus</h2>
-        <h3 class="intro__today-heading">What Starrbites Is Today</h3>
+        <h3 class="intro__today-heading">What StarrBites Is Today</h3>
         <p class="intro__body">
           A real estate development company with a focus on:
         </p>
@@ -341,7 +319,7 @@ const faqs = [
         <article class="vmp__col" data-reveal>
           <p class="eyebrow">03 PHILOSOPHY</p>
           <h3 class="vmp__title">Our philosophy</h3>
-          <p class="vmp__text">At Starrbites, our approach is guided by four enduring beliefs:</p>
+          <p class="vmp__text">At StarrBites, our approach is guided by four enduring beliefs:</p>
           <ul class="star-list">
             <li>
               <svg class="star-marker" width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -445,7 +423,7 @@ const faqs = [
         <p class="eyebrow">FREQUENTLY ASKED QUESTIONS</p>
         <h2 id="about-faq-heading" class="section-head__title">Clarity Before You Invest</h2>
         <p class="section-head__lead">
-          Find answers to some of the important questions about Starrbites, our developments and our approach to land ownership.
+          Find answers to some of the important questions about StarrBites, our developments and our approach to land ownership.
         </p>
       </div>
 
@@ -655,98 +633,9 @@ const faqs = [
     max-width: var(--measure-max);
   }
 
-  /* 2. Our journey — full-width vertical timeline */
+  /* 2. Our journey — animated timeline (see JourneyTimeline.astro) */
   .journey {
     border-top: 1px solid var(--color-border-subtle);
-  }
-
-  .timeline {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    position: relative;
-  }
-
-  .timeline::before {
-    content: '';
-    position: absolute;
-    inset-block: var(--space-4);
-    inset-inline-start: 4px;
-    width: 1px;
-    background: var(--color-accent-gradient);
-  }
-
-  .timeline__row {
-    position: relative;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--space-2);
-    padding-left: var(--space-5);
-    padding-block: var(--space-5);
-    border-bottom: 1px solid var(--color-border-subtle);
-  }
-
-  .timeline__row:first-child {
-    padding-top: var(--space-2);
-  }
-
-  .timeline__row:last-child {
-    border-bottom: 0;
-    padding-bottom: 0;
-  }
-
-  @media (min-width: 1024px) {
-    .timeline__row {
-      grid-template-columns: minmax(140px, 220px) minmax(0, 1fr);
-      gap: var(--space-6);
-      padding-left: var(--space-6);
-    }
-  }
-
-  .timeline__dot {
-    position: absolute;
-    inset-inline-start: 0;
-    inset-block-start: calc(var(--space-5) + 6px);
-    width: 9px;
-    height: 9px;
-    border-radius: var(--radius-pill);
-    background-color: var(--color-accent);
-    border: 1px solid var(--color-accent-border);
-  }
-
-  .timeline__row:first-child .timeline__dot {
-    inset-block-start: calc(var(--space-2) + 6px);
-  }
-
-  .timeline__label {
-    font-family: var(--font-body);
-    font-size: var(--text-sm);
-    font-weight: 600;
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
-    color: var(--color-accent-text);
-    padding-top: 2px;
-  }
-
-  .timeline__content {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-  }
-
-  .timeline__title {
-    font-size: var(--text-xl);
-  }
-
-  @media (min-width: 1024px) {
-    .timeline__title {
-      font-size: var(--text-2xl);
-    }
-  }
-
-  .timeline__text {
-    font-size: var(--text-md);
-    color: var(--color-text-secondary);
   }
 
   /* 3. Vision, mission, philosophy — borderless 3 columns with hairline dividers */

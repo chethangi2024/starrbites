@@ -32,6 +32,15 @@ main {
 
 img,
 picture,
+video {
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+img,
+picture,
 video,
 canvas,
 svg {
